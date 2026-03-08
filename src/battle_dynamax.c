@@ -123,7 +123,7 @@ bool32 CanDynamax(enum BattlerId battler)
 bool32 IsGigantamaxed(enum BattlerId battler)
 {
     struct Pokemon *mon = GetBattlerMon(battler);
-    if ((gSpeciesInfo[gBattleMons[battler].species].isGigantamax) && GetMonData(mon, MON_DATA_GIGANTAMAX_FACTOR))
+    if (IsSpeciesGigantamax(gBattleMons[battler].species) && GetMonData(mon, MON_DATA_GIGANTAMAX_FACTOR))
         return TRUE;
     return FALSE;
 }
@@ -242,13 +242,13 @@ static enum Move GetTypeBasedMaxMove(enum BattlerId battler, enum Type type)
     u32 targetSpecies = species;
     enum Ability ability = GetBattlerAbility(battler);
 
-    if (!gSpeciesInfo[species].isGigantamax)
+    if (!IsSpeciesGigantamax(species))
         targetSpecies = GetBattleFormChangeTargetSpecies(battler, FORM_CHANGE_BATTLE_GIGANTAMAX, ability);
 
     if (targetSpecies != species)
         species = targetSpecies;
 
-    if (gSpeciesInfo[species].isGigantamax)
+    if (IsSpeciesGigantamax(species))
     {
         for (i = 0; i < ARRAY_COUNT(sGMaxMoveTable); i++)
         {
