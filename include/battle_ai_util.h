@@ -68,6 +68,21 @@ enum ConsiderPriority
     CONSIDER_PRIORITY,
 };
 
+enum ChangeStatContext
+{
+    CHANGE_STAT_DMG_DEALT,
+    CHANGE_STAT_DMG_RECEIVED,
+    CHANGE_STAT_SPEEDS,
+    CHANGE_STAT_ACC_EVADE,
+};
+
+enum ShouldChangeStats
+{
+    STAT_CHANGE_BAD,
+    STAT_CHANGE_NEUTRAL,
+    STAT_CHANGE_GOOD,
+};
+
 static inline bool32 IsMoveUnusable(u32 moveIndex, enum Move move, u32 moveLimitations)
 {
     return move == MOVE_NONE
@@ -79,11 +94,15 @@ typedef bool32 (*MoveFlag)(enum Move move);
 
 bool32 AI_IsFaster(enum BattlerId battlerAi, enum BattlerId battlerDef, enum Move aiMove, enum Move playerMove, enum ConsiderPriority considerPriority);
 bool32 AI_IsSlower(enum BattlerId battlerAi, enum BattlerId battlerDef, enum Move aiMove, enum Move playerMove, enum ConsiderPriority considerPriority);
+bool32 AI_WouldBeFaster(enum BattlerId battlerAi, enum BattlerId battlerDef, enum Move aiMove, enum Move playerMove, enum ConsiderPriority considerPriority, s16 atkSpeedChange, s16 defSpeedChange);
+bool32 AI_WouldBeSlower(enum BattlerId battlerAi, enum BattlerId battlerDef, enum Move aiMove, enum Move playerMove, enum ConsiderPriority considerPriority, s16 atkSpeedChange, s16 defSpeedChange);
 bool32 AI_RandLessThan(u32 val);
 bool32 AI_IsBattlerGrounded(enum BattlerId battler);
 enum MoveTarget AI_GetBattlerMoveTargetType(enum BattlerId battler, enum Move move);
 enum Ability AI_GetMoldBreakerSanitizedAbility(enum BattlerId battlerAtk, enum Ability abilityAtk, enum Ability abilityDef, enum HoldEffect holdEffectDef, enum Move move);
 u32 AI_GetDamage(enum BattlerId battlerAtk, enum BattlerId battlerDef, u32 moveIndex, enum DamageCalcContext calcContext, struct AiLogicData *aiData);
+u32 AI_GetDamageWithStatChanges(enum BattlerId battlerAtk, enum BattlerId battlerDef, u32 moveIndex, s16 atkStatChanges[NUM_BATTLE_STATS], s16 defStatChanges[NUM_BATTLE_STATS]);
+enum ShouldChangeStats BattlerShouldChangeStats(enum BattlerId battlerAtk, enum BattlerId battlerDef, enum Move statMove, u32 dmgMoveIndex, enum ChangeStatContext context, s16 atkStatChanges[NUM_BATTLE_STATS], s16 defStatChanges[NUM_BATTLE_STATS]);
 bool32 IsAiFlagPresent(u64 flag);
 bool32 IsAiBattlerAware(enum BattlerId battlerId);
 bool32 CanAiPredictMove(enum BattlerId battlerId);
