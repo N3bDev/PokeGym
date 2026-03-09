@@ -427,5 +427,15 @@ bool32 CanUseMoveConsecutively(enum BattlerId battler);
 void TryResetConsecutiveUseCounter(enum BattlerId battler);
 void SetOrClearRageVolatile(void);
 bool32 IsNaturalEnemy(u32 speciesAttacker, u32 speciesTarget);
+// Battler data utility functions
+enum Move GetBattlerChosenMove(enum BattlerId battler);
+enum Move SetBattlerChosenMove(enum BattlerId battler, enum Move move);
+u32 GetBattlerChosenMovePos(enum BattlerId battler);
+u32 SetBattlerChosenMovePos(enum BattlerId battler, u32 movePos);
+enum BattleMoveEffects GetBattlerChosenMoveEffect(enum BattlerId battler);
+enum BattlerId GetBattlerMoveTarget(enum BattlerId battler);
+enum BattlerId SetBattlerMoveTarget(enum BattlerId battler, enum BattlerId target);
+enum Move GetBattlerLastMove(enum BattlerId battler);
+enum Move SetBattlerLastMove(enum BattlerId battler, enum Move move);
 
 #endif // GUARD_BATTLE_UTIL_H
